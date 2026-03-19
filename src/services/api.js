@@ -12,8 +12,8 @@ API.interceptors.request.use((req) => {
   return req
 })
 
-export const login = (data) => API.post('/api/auth/login', data)
 export const register = (data) => API.post('/api/auth/register', data)
+export const login = (data) => API.post('/api/auth/login', data)
 export const getProducts = () => API.get('/api/products')
 export const getProduct = (id) => API.get(`/api/products/${id}`)
 export const createOrder = (data) => API.post('/api/orders', data)

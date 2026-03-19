@@ -5,7 +5,7 @@ import { login } from '../services/api'
 import { ShoppingBag, Eye, EyeOff } from 'lucide-react'
 
 function Login() {
-  const [form, setForm] = useState({ username: '', password: '' })
+  const [form, setForm] = useState({ email: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -20,7 +20,7 @@ function Login() {
       localStorage.setItem('token', res.data.token)
       navigate('/')
     } catch (err) {
-      setError('Invalid username or password!')
+      setError('Invalid email or password!')
     } finally {
       setLoading(false)
     }
@@ -34,7 +34,6 @@ function Login() {
         transition={{ duration: 0.5 }}
         className="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md"
       >
-        {/* Logo */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-3">
             <div className="bg-gradient-to-r from-pink-500 to-purple-600 p-3 rounded-2xl">
@@ -47,7 +46,6 @@ function Login() {
           <p className="text-gray-500 mt-1">Login to continue shopping</p>
         </div>
 
-        {/* Error */}
         {error && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -58,15 +56,14 @@ function Login() {
           </motion.div>
         )}
 
-        {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <input
-              type="text"
-              placeholder="Enter your username"
-              value={form.username}
-              onChange={(e) => setForm({ ...form, username: e.target.value })}
+              type="email"
+              placeholder="Enter your email"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
               className="w-full border-2 border-gray-100 rounded-xl px-4 py-3 focus:outline-none focus:border-pink-400 transition"
               required
             />
