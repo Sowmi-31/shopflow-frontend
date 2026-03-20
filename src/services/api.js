@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const API = axios.create({
-  baseURL: 'http://localhost:8080',
+  baseURL: 'https://shopflow-4t9s.onrender.com',
 })
 
 API.interceptors.request.use((req) => {
