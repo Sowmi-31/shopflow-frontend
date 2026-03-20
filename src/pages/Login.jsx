@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { login } from '../services/api'
 import { ShoppingBag, Eye, EyeOff } from 'lucide-react'
+import toast from 'react-hot-toast'
 
 function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
@@ -20,6 +21,7 @@ function Login() {
       localStorage.setItem('token', res.data.token)
       navigate('/')
     } catch (err) {
+      toast.error('Invalid email or password!')
       setError('Invalid email or password!')
     } finally {
       setLoading(false)

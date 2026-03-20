@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Trash2, ShoppingBag, ArrowLeft } from 'lucide-react'
+import { Trash2, ShoppingBag, ArrowLeft, Plus, Minus } from 'lucide-react'
+import toast from 'react-hot-toast'
 
 function Cart() {
   const [cart, setCart] = useState([])
@@ -13,7 +14,20 @@ function Cart() {
   }, [])
 
   const remove = (id) => {
-    const updated = cart.filter(item => item.id !== id)
+  const updated = cart.filter(item => item.id !== id)
+  setCart(updated)
+  localStorage.setItem('cart', JSON.stringify(updated))
+  toast.success('Item removed from cart!')
+}
+  const updateQty = (id, amount) => {
+    const updated = cart.map(item => {
+      if (item.id === id) {
+        const newQty = item.quantity + amount
+        if (newQty < 1) return null
+        return { ...item, quantity: newQty }
+      }
+      return item
+    }).filter(Boolean)
     setCart(updated)
     localStorage.setItem('cart', JSON.stringify(updated))
   }
@@ -65,16 +79,32 @@ function Cart() {
                   />
                   <div className="flex-1">
                     <h3 className="font-semibold text-gray-800">{item.name}</h3>
-                    <p className="text-pink-500 font-bold text-lg">₹{item.price}</p>
-                    <p className="text-gray-400 text-sm">Qty: {item.quantity}</p>
+                    <p className="text-xs text-purple-500 font-semibold">{item.brand}</p>
+                    <p className="text-pink-500 font-bold text-lg">₹{item.price.toLocaleString()}</p>
                   </div>
-                  <div className="text-right">
-                    <p className="font-bold text-gray-800 mb-2">₹{item.price * item.quantity}</p>
+                  <div className="flex flex-col items-end gap-2">
+                    <p className="font-bold text-gray-800">₹{(item.price * item.quantity).toLocaleString()}</p>
+                    {/* Quantity Controls */}
+                    <div className="flex items-center border-2 border-gray-100 rounded-xl overflow-hidden">
+                      <button
+                        onClick={() => updateQty(item.id, -1)}
+                        className="px-3 py-1.5 hover:bg-gray-50 transition text-gray-600"
+                      >
+                        <Minus size={14} />
+                      </button>
+                      <span className="px-3 py-1.5 font-semibold text-sm">{item.quantity}</span>
+                      <button
+                        onClick={() => updateQty(item.id, 1)}
+                        className="px-3 py-1.5 hover:bg-gray-50 transition text-gray-600"
+                      >
+                        <Plus size={14} />
+                      </button>
+                    </div>
                     <button
                       onClick={() => remove(item.id)}
                       className="text-red-400 hover:text-red-600 transition"
                     >
-                      <Trash2 size={18} />
+                      <Trash2 size={16} />
                     </button>
                   </div>
                 </motion.div>
@@ -85,21 +115,21 @@ function Cart() {
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="bg-white rounded-2xl shadow-sm p-6 h-fit"
+              className="bg-white rounded-2xl shadow-sm p-6 h-fit sticky top-24"
             >
               <h2 className="text-xl font-bold text-gray-800 mb-6">Order Summary</h2>
               <div className="space-y-3 mb-6">
                 <div className="flex justify-between text-gray-600">
-                  <span>Subtotal</span>
-                  <span>₹{total}</span>
+                  <span>Subtotal ({cart.length} items)</span>
+                  <span>₹{total.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
                   <span>Delivery</span>
-                  <span className="text-green-500">FREE</span>
+                  <span className="text-green-500 font-semibold">FREE</span>
                 </div>
                 <div className="border-t pt-3 flex justify-between font-bold text-lg">
                   <span>Total</span>
-                  <span className="text-pink-500">₹{total}</span>
+                  <span className="text-pink-500">₹{total.toLocaleString()}</span>
                 </div>
               </div>
               <motion.button

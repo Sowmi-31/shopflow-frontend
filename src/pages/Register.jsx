@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { register } from '../services/api'
 import { ShoppingBag, Eye, EyeOff } from 'lucide-react'
+import toast from 'react-hot-toast'
 
 function Register() {
   const [form, setForm] = useState({ name: '', email: '', password: '' })
@@ -17,8 +18,10 @@ function Register() {
     setError('')
     try {
       await register(form)
+      toast.success('Account created! Welcome to ShopFlow! 🎉')
       navigate('/login')
     } catch (err) {
+      toast.error('Registration failed! Try again.')
       setError('Registration failed! Try again.')
     } finally {
       setLoading(false)
